@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>VitaPaso PRO</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-black text-white font-sans">
+
+<div class="fixed inset-0 bg-black/70 backdrop-blur-sm -z-10"></div>
+
+<div class="grid grid-cols-12 gap-4 p-6 h-screen">
+
+  <!-- IZQUIERDA -->
+  <div class="col-span-3 bg-gray-900 p-4 rounded-2xl shadow-lg">
+
+    <h2 class="text-green-400 mb-3 text-lg">Crear hábito</h2>
+
+    <input id="nuevoHabito" placeholder="Nuevo hábito"
+      class="p-2 text-black w-full mb-2 rounded">
+
+    <select id="categoria" class="p-2 text-black w-full mb-2 rounded">
+      <option>Salud</option>
+      <option>Estudio</option>
+      <option>Mental</option>
+      <option>Personal</option>
+    </select>
+
+    <select id="prioridad" class="p-2 text-black w-full mb-2 rounded">
+      <option value="3">🔴 Alta</option>
+      <option value="2">🟡 Media</option>
+      <option value="1">🟢 Baja</option>
+    </select>
+
+    <button onclick="agregarHabito()"
+      class="bg-green-500 w-full py-2 rounded mb-4 hover:bg-green-600 transition">
+      Agregar
+    </button>
+
+    <h2 class="text-green-400 mb-2">Filtros</h2>
+
+    <input id="busqueda" placeholder="Buscar..."
+      oninput="render()"
+      class="p-2 text-black w-full mb-2 rounded">
+
+    <select id="energia" onchange="render()"
+      class="p-2 text-black w-full rounded">
+      <option value="all">Energía: Todos</option>
+      <option value="low">Baja 😴</option>
+      <option value="mid">Media 😐</option>
+      <option value="high">Alta ⚡</option>
+    </select>
+
+  </div>
+
+  <!-- CENTRO -->
+  <div class="col-span-6 bg-gray-900 p-4 rounded-2xl shadow-lg overflow-y-auto">
+
+    <h2 class="text-green-400 mb-4 text-lg">Tus hábitos</h2>
+
+    <div id="lista" class="space-y-3"></div>
+
+  </div>
+
+  <!-- DERECHA -->
+  <div class="col-span-3 bg-gray-900 p-4 rounded-2xl shadow-lg">
+
+    <h2 class="text-green-400 mb-3 text-lg">Progreso</h2>
+
+    <div id="stats" class="mb-4 text-sm"></div>
+
+    <div class="w-full bg-gray-700 h-3 rounded mb-4">
+      <div id="barra" class="bg-green-400 h-3 rounded transition-all"></div>
+    </div>
+
+    <h2 class="text-green-400 mb-2">Acciones</h2>
+
+    <button onclick="modoFocus()" class="bg-blue-500 w-full mb-2 py-1 rounded hover:bg-blue-600 transition">
+      Focus
+    </button>
+
+    <button onclick="mision()" class="bg-purple-500 w-full mb-2 py-1 rounded hover:bg-purple-600 transition">
+      Misión
+    </button>
+
+    <button onclick="exportar()" class="bg-yellow-500 w-full py-1 rounded hover:bg-yellow-600 transition">
+      Exportar
+    </button>
+
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
